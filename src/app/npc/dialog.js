@@ -175,12 +175,12 @@ function checkDialog(command) {
 export function initNpcDialog() {
   if (INTERFACE === "NI") {
     const __g = _g;
-    window._g = function (task, callback, payload) {
+    window._g = function (task, callback, payload, onSend) {
       const id = checkDialog(task);
       if (id) {
         return openDialog(id, 0);
       }
-      __g(task, callback, payload);
+      return __g(task, callback, payload, onSend);
     };
   }
 }

@@ -267,5 +267,5 @@ declare const _g: (
   task: string,
   callback?: unknown,
   payload?: unknown,
-  onSend?: unknown,
+  onSend?: () => unknown,
 ) => void;

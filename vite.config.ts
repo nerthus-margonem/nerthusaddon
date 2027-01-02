@@ -86,7 +86,6 @@ export default defineConfig(({ mode }) => {
 
   // While SI also needs the copied resources directory,
   // we don't include the viteStaticCopy here since that would copy it 2 times
-  console.error();
   if (gameInterface === "NI") {
     plugins.push(
       ...viteStaticCopy({

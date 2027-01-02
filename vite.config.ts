@@ -4,13 +4,6 @@ import process from "node:process";
 import { defineConfig, loadEnv, PluginOption } from "vite";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 
-
-
-
-
-
-
-
 function getVersion() {
   let version;
   try {

@@ -4,6 +4,13 @@ import process from "node:process";
 import { defineConfig, loadEnv, PluginOption } from "vite";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 
+
+
+
+
+
+
+
 function getVersion() {
   let version;
   try {
@@ -134,6 +141,7 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
+    cacheDir: `node_modules/.vite/${gameInterface}`,
     build: {
       emptyOutDir: false,
       outDir: "dist",

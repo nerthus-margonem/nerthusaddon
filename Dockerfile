@@ -1,4 +1,4 @@
-FROM node:24-alpine@sha256:931d7d57f8c1fd0e2179dbff7cc7da4c9dd100998bc2b32afc85142d8efbc213 AS build
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 ENV NODE_ENV=production
 
 # Set the version environmental variable
@@ -33,7 +33,7 @@ RUN if [ -n "$VERSION" ]; then \
     fi && \
     npm run build
 
-FROM nginx:1.29.4-alpine-slim@sha256:fc0cff8d49db19250104d2fba8bd1ee3fc2a09ed8163de582804e5d137df7821 AS production
+FROM nginx:1.31.11-alpine-slim@sha256:16e1ee2677b0d3bd86f318c5d92e53e77fd84ee60a51313f712b805367059865 AS production
 
 # Remove the default "hello" page
 RUN rm /usr/share/nginx/html/*.html
@@ -49,7 +49,7 @@ COPY --from=build --chown=nginx:nginx /app/version /usr/share/nginx/html/version
 EXPOSE 80/tcp
 
 
-FROM node:24-alpine@sha256:931d7d57f8c1fd0e2179dbff7cc7da4c9dd100998bc2b32afc85142d8efbc213 AS development
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS development
 ENV NODE_ENV=development
 
 # Run as a non-privileged user
